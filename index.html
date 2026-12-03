@@ -27,6 +27,27 @@
   --sm:#64748b; --sc:#3b82f6; --sa:#06b6d4;
   --sl:#10b981; --sw:#14b8a6; --sv:#a78bfa; --sr:#f87171;
 }
+[data-theme="light"]{
+  --bg:#f4f6fa; --s1:#ffffff; --s2:#eef2f7; --s3:#e2e8f0;
+  --br:#d5dde8; --br2:#c2cddb; --br3:#9fb0c6;
+  --tx:#0f172a; --tx2:#334155; --tx3:#52637a;
+  --a:#0d9488; --ao:#ea580c; --ap:#7c3aed;
+}
+[data-theme="light"] .hdr{background:rgba(255,255,255,.94);}
+[data-theme="light"] .mob-nav{background:rgba(255,255,255,.96);}
+[data-theme="light"] .pcard:hover{box-shadow:0 12px 28px rgba(15,23,42,.12);}
+[data-theme="light"] .pc-tag{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.1);}
+[data-theme="light"] .pc-tag.on,[data-theme="light"] .mf.on{background:rgba(13,148,136,.1);border-color:rgba(13,148,136,.28);}
+[data-theme="light"] .pc-tag.sp,[data-theme="light"] .mf.sp{background:rgba(234,88,12,.1);border-color:rgba(234,88,12,.28);}
+[data-theme="light"] .cmp-table tr:hover td{background:rgba(15,23,42,.03);}
+[data-theme="light"] .cmp-diff td.feat-val:not(.same){background:rgba(234,88,12,.09);}
+[data-theme="light"] .cmp-table td{border-bottom-color:#e2e8f0;}
+[data-theme="light"] .modal-overlay{background:rgba(15,23,42,.55);}
+[data-theme="light"] .toast{background:#ffffff;box-shadow:0 8px 24px rgba(15,23,42,.16);}
+[data-theme="light"] .hdr-logo rect{fill:#eef2f7;stroke:#c2cddb;}
+[data-theme="light"] .hdr-logo line{stroke:#0f172a;}
+.theme-btn{width:32px;height:32px;border-radius:7px;border:1px solid var(--br2);background:var(--s1);color:var(--tx);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.92rem;transition:all .18s;flex-shrink:0;}
+.theme-btn:hover{border-color:var(--a);color:var(--a);}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :focus-visible{outline:2px solid var(--a);outline-offset:2px;}
 html{scroll-behavior:smooth;}
@@ -168,6 +189,58 @@ canvas.mini-radar{display:block;}
 .cmp-panel{display:none;}
 .cmp-panel.visible{display:block;}
 .cmp-scroll-hint{display:none;}
+.cmp-toolbar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:10px 14px;background:var(--s1);border:1px solid var(--br);border-radius:10px;}
+.cmp-toolbar.visible{display:flex;}
+.diff-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.75rem;color:var(--tx);font-weight:600;user-select:none;}
+.diff-toggle input{accent-color:var(--a);width:15px;height:15px;cursor:pointer;}
+.diff-badge{font-size:.66rem;color:var(--tx3);font-weight:500;}
+.print-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:7px;border:1px solid var(--br2);background:var(--s2);color:var(--tx);font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .18s;}
+.print-btn:hover{border-color:var(--a);color:var(--a);}
+.cmp-table.diff-only tr.cmp-same{display:none;}
+
+/* Dimensions & Diagram in Modal */
+.modal-dims-box{margin-top:14px;background:var(--s2);border:1px solid var(--br);border-radius:9px;padding:12px;}
+.modal-dims-title{font-size:.66rem;color:var(--tx3);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px;font-weight:700;}
+.modal-dims-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;}
+.mdim{background:var(--s1);border:1px solid var(--br);border-radius:6px;padding:7px 9px;}
+.mdim-l{font-size:.58rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px;}
+.mdim-v{font-size:.74rem;font-weight:700;color:var(--tx);}
+.modal-diagram-wrap{margin-top:12px;background:#ffffff;border:1px solid var(--br2);border-radius:9px;padding:10px;text-align:center;}
+.modal-diagram-img{width:100%;max-height:260px;object-fit:contain;display:block;margin:0 auto;cursor:zoom-in;border-radius:4px;}
+.modal-diagram-cap{margin-top:6px;font-size:.66rem;color:#475569;display:flex;align-items:center;justify-content:center;gap:6px;}
+
+/* Lightbox for full-size diagram */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);z-index:700;display:none;align-items:center;justify-content:center;padding:20px;}
+.lightbox.open{display:flex;}
+.lightbox-inner{position:relative;max-width:96vw;max-height:94vh;background:#fff;border-radius:12px;padding:14px;box-shadow:0 24px 64px rgba(0,0,0,.6);}
+.lightbox-img{max-width:90vw;max-height:84vh;object-fit:contain;display:block;}
+.lightbox-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+.lightbox-close:hover{border-color:#ea580c;color:#ea580c;}
+
+/* Print / PDF styles */
+@media print{
+  @page{margin:12mm;}
+  :root,[data-theme="light"]{
+    --bg:#ffffff;--s1:#ffffff;--s2:#f8fafc;--s3:#f1f5f9;
+    --br:#cbd5e1;--br2:#94a3b8;--br3:#64748b;
+    --tx:#0f172a;--tx2:#334155;--tx3:#475569;
+    --a:#0d9488;--ao:#ea580c;
+  }
+  body{background:#fff!important;color:#0f172a!important;overflow:visible!important;}
+  .hdr,.sidebar,.mob-nav,.mob-filter-fab,.filter-overlay,.toast,.lightbox,.no-print,button{display:none!important;}
+  .app{display:block!important;min-height:auto!important;}
+  .main{padding:0!important;max-height:none!important;overflow:visible!important;}
+  body.print-modal .app{display:none!important;}
+  body.print-modal .modal-overlay{position:static!important;inset:auto!important;background:none!important;backdrop-filter:none!important;padding:0!important;opacity:1!important;pointer-events:auto!important;display:block!important;}
+  body.print-modal .modal{max-width:100%!important;max-height:none!important;overflow:visible!important;border:1px solid #cbd5e1!important;box-shadow:none!important;border-radius:8px!important;}
+  body.print-modal .modal-diagram-img{max-height:360px!important;}
+  body.print-compare #catalogView,body.print-compare #radarView,body.print-compare .modal-overlay,body.print-compare .cmp-slots,body.print-compare .cmp-toolbar,body.print-compare .cmp-scroll-hint{display:none!important;}
+  body.print-compare #compareView{display:block!important;}
+  body.print-compare #cmpPanel{display:block!important;overflow:visible!important;}
+  .cmp-table{width:100%!important;font-size:10pt!important;}
+  .cmp-table th,.cmp-table td{border:1px solid #cbd5e1!important;padding:6px 8px!important;position:static!important;box-shadow:none!important;}
+  .cmp-diff td.feat-val:not(.same){background:#fff7ed!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
 
 /* Comparison table */
 .cmp-table{width:100%;border-collapse:separate;border-spacing:0;}
@@ -447,6 +520,7 @@ canvas.mini-radar{display:block;}
     <button class="mode-tab" data-mode="radar" onclick="setMode('radar',this)">🕸 Радар-аналіз</button>
   </div>
   <div class="cmp-counter">
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Перемкнути світлу / темну тему" aria-label="Перемкнути тему">☀️</button>
     <span id="cmpCountLbl">Порівняння:</span>
     <span class="cmp-count" id="cmpCount">0</span><span style="color:var(--tx3);font-size:.7rem">/4</span>
     <button class="cmp-btn" id="goCmpBtn" disabled onclick="mobSetMode('compare')">Порівняти →</button>
@@ -594,6 +668,14 @@ canvas.mini-radar{display:block;}
       <p>Додайте до 4 моделей з каталогу для детального порівняння</p>
     </div>
     <div class="cmp-slots" id="cmpSlots"></div>
+    <div class="cmp-toolbar no-print" id="cmpToolbar">
+      <label class="diff-toggle">
+        <input type="checkbox" id="cmpDiffOnly" onchange="toggleDiffOnly()">
+        <span>Показати тільки відмінності</span>
+        <span class="diff-badge" id="cmpDiffBadge"></span>
+      </label>
+      <button class="print-btn" onclick="printCompare()" aria-label="Друк або збереження порівняння в PDF">🖨 Друк / PDF</button>
+    </div>
     <div id="cmpPanel" class="cmp-panel"></div>
   </div>
 
@@ -617,6 +699,14 @@ canvas.mini-radar{display:block;}
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+</div>
+
+<!-- DIAGRAM LIGHTBOX -->
+<div class="lightbox" id="diagramLightbox" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Технічне креслення">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Закрити креслення">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Технічне креслення сидіння">
+  </div>
 </div>
 
 <!-- TOAST -->
@@ -678,6 +768,30 @@ let gridMode='grid';
 
 const SUSP_COLORS={mech:'#64748b',cmech:'#3b82f6',cair:'#06b6d4',lnf:'#10b981',wide:'#14b8a6',vis:'#a78bfa',avrs:'#f87171'};
 const SUSP_ALIASES={mech:'mechanical',cmech:'compact mechanical',cair:'compact air',lnf:'lnf air',wide:'extra wide lnf',vis:'vis ultra-lnf',avrs:'activevrs'};
+const SEAT_DIMS={
+  '908':{cushionW:'454 мм',totalW:'575 мм',depth:'558 мм',height:'617 мм',mount:'120 / 140 / 190 × 160–245 мм',diagram:'diagrams/930.png'},
+  '930':{cushionW:'454 мм',totalW:'575 мм',depth:'558 мм',height:'617 мм',mount:'120 / 140 / 190 × 160–245 мм',diagram:'diagrams/930.png'},
+  '930+':{cushionW:'454 мм',totalW:'575 мм',depth:'558 мм',height:'617 мм',mount:'120 / 140 / 190 × 160–245 мм',diagram:'diagrams/930.png'},
+  '1408':{cushionW:'500 мм',totalW:'579 мм',depth:'600 мм',height:'691 мм',mount:'120 / 140 / 190 × 160–245 мм',diagram:'diagrams/1408.png'},
+  '1430':{cushionW:'500 мм',totalW:'579 мм',depth:'600 мм',height:'691 мм',mount:'120 / 140 / 190 × 160–245 мм',diagram:'diagrams/1408.png'},
+  '1430+':{cushionW:'500 мм',totalW:'579 мм',depth:'600 мм',height:'691 мм',mount:'120 / 140 / 190 × 160–245 мм',diagram:'diagrams/1408.png'},
+  '3008':{cushionW:'510 мм',totalW:'644 мм',depth:'571 мм',height:'—',mount:'120 / 140 / 190 × 160–245 мм',diagram:null},
+  '3008+':{cushionW:'510 мм',totalW:'644 мм',depth:'571 мм',height:'—',mount:'120 / 140 / 190 × 160–245 мм',diagram:null},
+  '3030':{cushionW:'510 мм',totalW:'644 мм',depth:'571 мм',height:'—',mount:'120 / 140 / 190 × 160–245 мм',diagram:null},
+  '3030+':{cushionW:'510 мм',totalW:'644 мм',depth:'571 мм',height:'—',mount:'120 / 140 / 190 × 160–245 мм',diagram:null},
+  'D3030':{cushionW:'510 мм',totalW:'644 мм',depth:'571 мм',height:'—',mount:'120 / 140 / 190 × 160–245 мм',diagram:null},
+  '3045':{cushionW:'510 мм',totalW:'644 мм',depth:'571 мм',height:'695 мм',mount:'260 / 270 × 238–325 мм',diagram:'diagrams/3045.png'},
+  'D3045':{cushionW:'510 мм',totalW:'644 мм',depth:'571 мм',height:'695 мм (+ підгол.)',mount:'260 / 270 × 238–325 мм',diagram:'diagrams/d3045.png'},
+  '5545':{cushionW:'560 мм',totalW:'642 мм',depth:'671 мм',height:'798 мм',mount:'260 / 270 × 238–325 мм',diagram:'diagrams/5575.png'},
+  'D5565':{cushionW:'560 мм',totalW:'642 мм',depth:'671 мм',height:'798 мм',mount:'260 / 270 × 238–325 мм',diagram:'diagrams/5575.png'},
+  'D5575':{cushionW:'560 мм',totalW:'642 мм',depth:'671 мм',height:'798 мм',mount:'260 / 270 × 238–325 мм',diagram:'diagrams/5575.png'},
+  'D5580':{cushionW:'560 мм',totalW:'642 мм',depth:'671 мм',height:'778 мм',mount:'381 × 300 мм',diagram:'diagrams/5580.png'},
+  'D5585':{cushionW:'560 мм',totalW:'642 мм',depth:'668 мм',height:'820 мм',mount:'381 × 300 мм',diagram:'diagrams/5585.png'},
+  'D5595':{cushionW:'560 мм',totalW:'642 мм',depth:'668 мм',height:'820 мм',mount:'381 × 300 мм',diagram:'diagrams/5585.png'},
+  'D5590':{cushionW:'560 мм',totalW:'642 мм',depth:'671 мм',height:'777 мм',mount:'381 × 300 мм',diagram:'diagrams/5590.png'},
+  'D8575':{cushionW:'560 мм',totalW:'642 мм',depth:'671 мм',height:'Висока спинка',mount:'260 / 270 × 238–325 мм',diagram:null}
+};
+function isLightTheme(){return document.documentElement.dataset.theme==='light'||document.body.classList.contains('print-modal')||document.body.classList.contains('print-compare');}
 const RADAR_AXES=['stroke','comfort','tech','adjustability','health','features'];
 const RADAR_LABELS=['Хід підвіски','Комфорт','Технологія','Регульованість','Захист здоров\'я','Функції'];
 const RADAR_COLORS=['#00e5c9','#ff6930','#a78bfa','#fb923c','#34d399','#60a5fa'];
@@ -794,6 +908,8 @@ function drawMiniRadar(canvas, seat){
   ctx.clearRect(0,0,W,H);
 
   // Grid rings
+  const light=isLightTheme();
+  const gridClr=light?'rgba(15,23,42,0.12)':'rgba(255,255,255,0.06)';
   for(let r=2;r<=10;r+=2){
     ctx.beginPath();
     for(let i=0;i<n;i++){
@@ -803,7 +919,7 @@ function drawMiniRadar(canvas, seat){
       i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
     }
     ctx.closePath();
-    ctx.strokeStyle='rgba(255,255,255,0.06)';
+    ctx.strokeStyle=gridClr;
     ctx.lineWidth=0.7;
     ctx.stroke();
   }
@@ -814,7 +930,7 @@ function drawMiniRadar(canvas, seat){
     ctx.beginPath();
     ctx.moveTo(cx,cy);
     ctx.lineTo(cx+Math.cos(a)*R, cy+Math.sin(a)*R);
-    ctx.strokeStyle='rgba(255,255,255,0.06)';
+    ctx.strokeStyle=gridClr;
     ctx.lineWidth=0.7;
     ctx.stroke();
   }
@@ -1063,8 +1179,10 @@ function renderCompare(){
 
   // Render table
   const panel=document.getElementById('cmpPanel');
+  const toolbar=document.getElementById('cmpToolbar');
   if(compareList.length<2){
     panel.classList.remove('visible');
+    if(toolbar) toolbar.classList.remove('visible');
     panel.innerHTML='';
     if(compareList.length===0){
       slots.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--tx3);">
@@ -1076,15 +1194,18 @@ function renderCompare(){
     return;
   }
   panel.classList.add('visible');
+  if(toolbar) toolbar.classList.add('visible');
   const seats=compareList.map(id=>SEATS.find(x=>x.id===id));
   const rows=[
     {label:'Артикул',fn:s=>`<span style="font-family:'DM Mono',monospace;font-size:.65rem">${s.pn}</span>`},
     {label:'💰 Ціна',fn:s=>s.price>0?`<b>${formatPrice(s.price)}</b>`:'<span style="color:var(--tx3)">За запитом</span>',diff:true},
     {label:'📦 Наявність',fn:s=>s.inStock?'<span style="color:#10b981;font-weight:700">● В наявності</span>':'<span style="color:#fb923c;font-weight:700">○ Під замовлення</span>',diff:true},
-    {label:'Підвіска',fn:s=>`<span style="color:${SUSP_COLORS[s.susp]};font-weight:600">${s.suspLabel}</span>`},
+    {label:'Підвіска',fn:s=>`<span style="color:${SUSP_COLORS[s.susp]};font-weight:600">${s.suspLabel}</span>`,diff:true},
     {label:'Хід підвіски',fn:s=>`<b>${s.stroke}мм</b>`,diff:true},
     {label:'Вага оператора',fn:s=>`${s.weight[0]}–${s.weight[1]}кг`,diff:true},
     {label:'Хід салазок',fn:s=>`${s.slide}мм`,diff:true},
+    {label:'📐 Ширина (подушка / заг.)',fn:s=>{const d=SEAT_DIMS[s.series];return d?`${d.cushionW} / ${d.totalW}`:'<span style="color:var(--tx3)">—</span>';},diff:true},
+    {label:'🔩 Монтажні отвори',fn:s=>{const d=SEAT_DIMS[s.series];return d?`<span style="font-size:.66rem">${d.mount}</span>`:'<span style="color:var(--tx3)">—</span>';},diff:true},
     {label:'Оббивка',fn:s=>s.cushion,diff:true},
     {label:'↺ Нахил спинки',fn:s=>s.features.backRecline?'<span class="v-yes">✔</span>':'<span class="v-no">—</span>',diff:true},
     {label:'◍ Поперекова',fn:s=>s.features.lumbar?'<span class="v-yes">✔</span>':'<span class="v-no">—</span>',diff:true},
@@ -1097,10 +1218,12 @@ function renderCompare(){
     {label:'⚡ Авторегулювання',fn:s=>s.features.autoWeight?'<span class="v-yes">✔</span>':'<span class="v-no">—</span>',diff:true},
     {label:'👤 Датчик присутності',fn:s=>s.features.presence?'<span class="v-yes">✔</span>':'<span class="v-no">—</span>',diff:true},
     {label:'🔩 Перехідна пластина',fn:s=>s.features.adaptor?'<span class="v-yes">✔</span>':'<span class="v-no">—</span>',diff:true},
-    {label:'Застосування',fn:s=>`<span style="font-size:.65rem">${s.app}</span>`},
+    {label:'Застосування',fn:s=>`<span style="font-size:.65rem">${s.app}</span>`,diff:true},
   ];
 
-  let html=`<div class="cmp-scroll-hint">← Прокрутіть таблицю вбік →</div><table class="cmp-table"><thead><tr>
+  const diffOnly=document.getElementById('cmpDiffOnly')&&document.getElementById('cmpDiffOnly').checked;
+  let diffCount=0;
+  let html=`<div class="cmp-scroll-hint">← Прокрутіть таблицю вбік →</div><table class="cmp-table${diffOnly?' diff-only':''}" id="cmpTable"><thead><tr>
     <th>Характеристика</th>
     ${seats.map(s=>`<th class="seat-col" style="color:${s.color}">${s.series}</th>`).join('')}
   </tr></thead><tbody>`;
@@ -1108,9 +1231,12 @@ function renderCompare(){
   rows.forEach(row=>{
     const vals=seats.map(s=>row.fn(s));
     const allSame=vals.every(v=>v===vals[0]);
-    const cls=row.diff&&!allSame?'cmp-diff':'';
+    if(!allSame) diffCount++;
+    const cls=allSame?'cmp-same':(row.diff?'cmp-diff':'');
     html+=`<tr class="${cls}"><td class="feat-label">${row.label}</td>${vals.map(v=>`<td class="feat-val${allSame?' same':''}">${v}</td>`).join('')}</tr>`;
   });
+  const diffBadge=document.getElementById('cmpDiffBadge');
+  if(diffBadge) diffBadge.textContent=`(${diffCount} з ${rows.length})`;
 
   // Radar row
   html+=`<tr class="radar-row"><td class="feat-label" style="vertical-align:top;padding-top:18px">Радар-профіль</td>
@@ -1145,6 +1271,7 @@ function drawBigRadar(canvas, seatArr, colors){
   ctx.clearRect(0,0,W,H);
 
   // Grid
+  const light=isLightTheme();
   for(let r=2;r<=10;r+=2){
     ctx.beginPath();
     for(let i=0;i<n;i++){
@@ -1153,7 +1280,7 @@ function drawBigRadar(canvas, seatArr, colors){
       i===0?ctx.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr):ctx.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);
     }
     ctx.closePath();
-    ctx.strokeStyle=r===10?'rgba(255,255,255,0.14)':'rgba(255,255,255,0.06)';
+    ctx.strokeStyle=light?(r===10?'rgba(15,23,42,0.22)':'rgba(15,23,42,0.1)'):(r===10?'rgba(255,255,255,0.14)':'rgba(255,255,255,0.06)');
     ctx.lineWidth=r===10?1:0.7;
     ctx.stroke();
   }
@@ -1167,7 +1294,7 @@ function drawBigRadar(canvas, seatArr, colors){
     ctx.beginPath();
     ctx.moveTo(cx,cy);
     ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);
-    ctx.strokeStyle='rgba(255,255,255,0.09)';
+    ctx.strokeStyle=light?'rgba(15,23,42,0.14)':'rgba(255,255,255,0.09)';
     ctx.lineWidth=0.8;
     ctx.stroke();
 
@@ -1175,7 +1302,7 @@ function drawBigRadar(canvas, seatArr, colors){
     const lx=cx+Math.cos(a)*(R+labelGap);
     const ly=cy+Math.sin(a)*(R+labelGap);
     ctx.font=`600 ${fontSize}px Syne,sans-serif`;
-    ctx.fillStyle='#9fb0cb';
+    ctx.fillStyle=light?'#334155':'#9fb0cb';
     ctx.textAlign=lx>cx+2?'left':lx<cx-2?'right':'center';
     const lines=RADAR_SHORT_LABELS[i];
     if(lines.length===1){
@@ -1321,18 +1448,36 @@ function renderRadarView(){
 // MODAL
 // ═══════════════════════════════════════════
 let lastFocusedEl=null;
+let currentModalSeat=null;
 function openModal(s){
   lastFocusedEl=document.activeElement;
+  currentModalSeat=s;
   const overlay=document.getElementById('modalOverlay');
   const modal=document.getElementById('modal');
-  const scClass='sc-'+s.susp;
+  const dims=SEAT_DIMS[s.series];
+  const dimsHtml=dims?`
+        <div class="modal-dims-box">
+          <div class="modal-dims-title">📐 Габарити та монтажна база</div>
+          <div class="modal-dims-grid">
+            <div class="mdim"><div class="mdim-l">Ширина подушки</div><div class="mdim-v">${dims.cushionW}</div></div>
+            <div class="mdim"><div class="mdim-l">Загальна ширина</div><div class="mdim-v">${dims.totalW}</div></div>
+            <div class="mdim"><div class="mdim-l">Глибина</div><div class="mdim-v">${dims.depth}</div></div>
+            <div class="mdim"><div class="mdim-l">Висота</div><div class="mdim-v">${dims.height}</div></div>
+            <div class="mdim" style="grid-column:1/-1"><div class="mdim-l">Монтажні отвори (ширина × довжина)</div><div class="mdim-v">${dims.mount}</div></div>
+          </div>
+          ${dims.diagram?`
+          <div class="modal-diagram-wrap">
+            <img class="modal-diagram-img" src="${dims.diagram}" alt="Креслення габаритів ${s.series}" onclick="openLightbox('${dims.diagram}','Креслення ${s.series}')">
+            <div class="modal-diagram-cap no-print">🔍 Натисніть на креслення, щоб збільшити</div>
+          </div>`:''}
+        </div>`:'';
   modal.innerHTML=`
     <div class="modal-head">
       <div>
         <div class="modal-series" id="modalTitle" style="color:${s.color}">${s.series}</div>
         <div class="modal-pn">${s.pn} · <span style="color:${s.color}">${s.tierName}</span></div>
       </div>
-      <button class="modal-close" onclick="closeModal()" aria-label="Закрити вікно">✕</button>
+      <button class="modal-close no-print" onclick="closeModal()" aria-label="Закрити вікно">✕</button>
     </div>
     <div class="modal-body">
       <div class="modal-left">
@@ -1349,6 +1494,7 @@ function openModal(s){
         <div class="modal-feats">
           ${buildModalFeats(s)}
         </div>
+        ${dimsHtml}
         <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <div style="flex:1;min-width:130px;background:var(--s2);border:1px solid var(--br);border-radius:8px;padding:10px 14px;">
             <div style="font-size:.64rem;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Ціна</div>
@@ -1360,10 +1506,11 @@ function openModal(s){
             ${s.inStock?'В наявності':'Під замовлення'}
           </div>
         </div>
-        <div style="margin-top:12px;display:flex;gap:8px">
-          <button onclick="toggleCompare('${s.id}');closeModal()" style="flex:1;padding:10px;border-radius:7px;border:1px solid ${compareList.includes(s.id)?'var(--ao)':'var(--a)'};background:transparent;color:${compareList.includes(s.id)?'var(--ao)':'var(--a)'};font-family:'Syne',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer">
+        <div class="no-print" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button onclick="toggleCompare('${s.id}');closeModal()" style="flex:1;min-width:160px;padding:10px;border-radius:7px;border:1px solid ${compareList.includes(s.id)?'var(--ao)':'var(--a)'};background:transparent;color:${compareList.includes(s.id)?'var(--ao)':'var(--a)'};font-family:'Syne',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer">
             ${compareList.includes(s.id)?'✕ Видалити з порівняння':'⚖ Додати до порівняння'}
           </button>
+          <button class="print-btn" onclick="printModal()" aria-label="Друк або збереження картки в PDF">🖨 Друк / PDF</button>
         </div>
       </div>
       <div class="modal-right">
@@ -1415,13 +1562,112 @@ function closeModal(e){
 
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
-    if(document.getElementById('modalOverlay').classList.contains('open')){
+    if(document.getElementById('diagramLightbox').classList.contains('open')){
+      closeLightbox();
+    } else if(document.getElementById('modalOverlay').classList.contains('open')){
       closeModal();
     } else if(document.querySelector('.sidebar').classList.contains('open')){
       closeMobileFilter();
     }
   }
 });
+
+// ═══════════════════════════════════════════
+// THEME, LIGHTBOX, DIFF FILTER & PRINT / PDF
+// ═══════════════════════════════════════════
+function applyTheme(theme){
+  const isLight=theme==='light';
+  if(isLight) document.documentElement.dataset.theme='light';
+  else delete document.documentElement.dataset.theme;
+  const btn=document.getElementById('themeToggle');
+  if(btn){
+    btn.textContent=isLight?'🌙':'☀️';
+    btn.title=isLight?'Увімкнути темну тему':'Увімкнути світлу тему';
+  }
+  const metaTheme=document.querySelector('meta[name="theme-color"]');
+  if(metaTheme) metaTheme.setAttribute('content',isLight?'#f4f6fa':'#06080c');
+  redrawAllRadars();
+}
+
+function toggleTheme(){
+  const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+  try{localStorage.setItem('sears_theme',next);}catch(e){}
+  applyTheme(next);
+}
+
+function redrawAllRadars(){
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('canvas.mini-radar').forEach(cv=>{
+      const s=SEATS.find(x=>x.id===cv.dataset.id);
+      if(s) drawMiniRadar(cv,s);
+    });
+    if(currentMode==='compare'&&compareList.length>=2){
+      compareList.forEach(id=>{
+        const s=SEATS.find(x=>x.id===id);
+        const cv1=document.getElementById('cmpRadar_'+id);
+        const cv2=document.getElementById('cmpBigRadar_'+id);
+        if(cv1&&s) drawMiniRadar(cv1,s);
+        if(cv2&&s) drawBigRadar(cv2,[s],[s.color]);
+      });
+    }
+    if(currentMode==='radar'&&radarList.length){
+      const cv=document.getElementById('bigRadarCanvas');
+      const seats=radarList.map(id=>SEATS.find(x=>x.id===id)).filter(Boolean);
+      const colors=seats.map((s,i)=>RADAR_COLORS[i]);
+      if(cv&&seats.length) drawBigRadar(cv,seats,colors);
+    }
+    if(currentModalSeat&&document.getElementById('modalOverlay').classList.contains('open')){
+      const cv=document.getElementById('modalRadarCanvas');
+      if(cv) drawBigRadar(cv,[currentModalSeat],[currentModalSeat.color]);
+    }
+  });
+}
+
+function openLightbox(src,alt){
+  const lb=document.getElementById('diagramLightbox');
+  const img=document.getElementById('lightboxImg');
+  img.src=src;
+  img.alt=alt||'Технічне креслення сидіння';
+  lb.classList.add('open');
+}
+
+function closeLightbox(e){
+  if(e&&e.currentTarget&&e.currentTarget.id==='diagramLightbox'&&e.target!==e.currentTarget) return;
+  document.getElementById('diagramLightbox').classList.remove('open');
+}
+
+function toggleDiffOnly(){
+  const tbl=document.getElementById('cmpTable');
+  const chk=document.getElementById('cmpDiffOnly');
+  if(tbl&&chk) tbl.classList.toggle('diff-only',chk.checked);
+}
+
+function cleanupPrint(){
+  document.body.classList.remove('print-modal','print-compare');
+  redrawAllRadars();
+}
+window.addEventListener('afterprint',cleanupPrint);
+
+function printModal(){
+  document.body.classList.remove('print-compare');
+  document.body.classList.add('print-modal');
+  if(currentModalSeat){
+    const cv=document.getElementById('modalRadarCanvas');
+    if(cv) drawBigRadar(cv,[currentModalSeat],[currentModalSeat.color]);
+  }
+  setTimeout(()=>{window.print();setTimeout(cleanupPrint,500);},80);
+}
+
+function printCompare(){
+  document.body.classList.remove('print-modal');
+  document.body.classList.add('print-compare');
+  compareList.forEach(id=>{
+    const s=SEATS.find(x=>x.id===id);
+    const cv=document.getElementById('cmpBigRadar_'+id);
+    if(cv&&s) drawBigRadar(cv,[s],[s.color]);
+  });
+  setTimeout(()=>{window.print();setTimeout(cleanupPrint,500);},80);
+}
 
 // ═══════════════════════════════════════════
 // MODE SWITCH
@@ -1521,6 +1767,7 @@ document.getElementById('sbSearch').addEventListener('input',()=>{
   mx.min=PRICE_MIN_GLOBAL; mx.max=PRICE_MAX_GLOBAL; mx.step=500; mx.value=PRICE_MAX_GLOBAL;
 })();
 updatePriceUI(PRICE_MIN_GLOBAL, PRICE_MAX_GLOBAL);
+try{const savedTheme=localStorage.getItem('sears_theme');if(savedTheme==='light') applyTheme('light');}catch(e){}
 const mobNavCatalog=document.getElementById('mobNavCatalog');
 if(mobNavCatalog) mobNavCatalog.classList.add('active');
 applyFilters();
