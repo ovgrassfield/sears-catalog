@@ -248,6 +248,10 @@ canvas.mini-radar{display:block;}
   .cmp-table{width:100%!important;font-size:10pt!important;}
   .cmp-table th,.cmp-table td{border:1px solid #cbd5e1!important;padding:6px 8px!important;position:static!important;box-shadow:none!important;}
   .cmp-diff td.feat-val:not(.same){background:#fff7ed!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .mf.on{background:#ccfbf1!important;border:1.5px solid #0d9488!important;color:#0f766e!important;font-weight:700!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .mf.sp{background:#ffedd5!important;border:1.5px solid #ea580c!important;color:#9a3412!important;font-weight:700!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .mf.off{background:#f8fafc!important;border:1px dashed #cbd5e1!important;color:#94a3b8!important;opacity:.55!important;filter:grayscale(1)!important;text-decoration:line-through!important;}
+  body.print-hide-absent .mf-absent-wrap{display:none!important;}
 }
 
 /* Comparison table */
@@ -302,10 +306,28 @@ canvas.mini-radar{display:block;}
 .ms{background:var(--s2);border:1px solid var(--br);border-radius:7px;padding:9px 12px;}
 .ms-l{font-size:.58rem;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
 .ms-v{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.5px;}
-.modal-feats{display:flex;flex-wrap:wrap;gap:5px;}
-.mf{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:5px;font-size:.65rem;border:1px solid var(--br);background:var(--s2);color:var(--tx3);}
-.mf.on{background:rgba(0,229,201,.07);border-color:rgba(0,229,201,.2);color:var(--a);}
-.mf.sp{background:rgba(255,105,48,.07);border-color:rgba(255,105,48,.2);color:var(--ao);}
+.modal-feats{display:flex;flex-wrap:wrap;gap:6px;}
+.mf{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;font-size:.68rem;border:1px solid var(--br);background:var(--s2);color:var(--tx3);}
+.mf.on{background:rgba(0,229,201,.14);border:1.5px solid rgba(0,229,201,.45);color:var(--a);font-weight:700;}
+.mf.sp{background:rgba(255,105,48,.14);border:1.5px solid rgba(255,105,48,.45);color:var(--ao);font-weight:700;}
+.mf.off{border-style:dashed;opacity:.42;filter:grayscale(1);text-decoration:line-through;background:transparent;}
+.mf-absent-wrap{margin-top:8px;}
+.mf-absent-lbl{font-size:.6rem;color:var(--tx3);margin-bottom:5px;letter-spacing:.5px;}
+[data-theme="light"] .mf.on{background:#ccfbf1;border-color:#0d9488;color:#0f766e;}
+[data-theme="light"] .mf.sp{background:#ffedd5;border-color:#ea580c;color:#9a3412;}
+[data-theme="light"] .mf.off{background:#f8fafc;border-color:#cbd5e1;color:#64748b;}
+.price-edit-btn{padding:3px 8px;border-radius:5px;border:1px solid var(--br2);background:var(--s1);color:var(--tx2);font-family:'Syne',sans-serif;font-size:.64rem;font-weight:600;cursor:pointer;transition:all .15s;}
+.price-edit-btn:hover{border-color:var(--a);color:var(--a);}
+.price-editor{margin-top:8px;padding:10px;background:var(--s1);border:1px solid var(--br2);border-radius:7px;display:none;flex-direction:column;gap:7px;}
+.price-editor.open{display:flex;}
+.price-editor-row{display:flex;gap:6px;flex-wrap:wrap;}
+.price-editor input{flex:1;min-width:110px;padding:6px 9px;border-radius:5px;border:1px solid var(--br2);background:var(--s2);color:var(--tx);font-family:'Syne',sans-serif;font-size:.74rem;}
+.price-editor-actions{display:flex;gap:6px;flex-wrap:wrap;}
+.pe-save{padding:5px 12px;border-radius:5px;border:none;background:var(--a);color:#000;font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;cursor:pointer;}
+.pe-reset{padding:5px 10px;border-radius:5px;border:1px solid var(--br2);background:transparent;color:var(--tx2);font-family:'Syne',sans-serif;font-size:.68rem;cursor:pointer;}
+.pe-reset:hover{border-color:var(--ao);color:var(--ao);}
+.print-opts-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.68rem;color:var(--tx2);cursor:pointer;user-select:none;}
+.print-opts-row input{accent-color:var(--a);width:14px;height:14px;cursor:pointer;}
 
 /* ─ TOAST ─ */
 .toast{position:fixed;bottom:24px;right:24px;background:var(--s3);border:1px solid var(--a);border-radius:8px;padding:10px 16px;font-size:.75rem;color:var(--a);transform:translateY(60px);opacity:0;pointer-events:none;transition:all .25s;z-index:600;}
@@ -758,6 +780,20 @@ let compareList=[];
 let radarList=[];
 let activeFeatFilters=new Set();
 let gridMode='grid';
+const customPrices={};
+let hideAbsentOnPrint=true;
+
+function getSeatPrice(s){
+  return Object.prototype.hasOwnProperty.call(customPrices,s.id)?customPrices[s.id].price:s.price;
+}
+function getSeatPriceSub(s){
+  if(Object.prototype.hasOwnProperty.call(customPrices,s.id)){
+    const note=customPrices[s.id].note;
+    if(note) return note;
+    return customPrices[s.id].price>0?'спеціальна пропозиція':'уточніть у менеджера';
+  }
+  return s.price>0?'орієнтовна ціна':'уточніть у менеджера';
+}
 
 const SUSP_COLORS={mech:'#64748b',cmech:'#3b82f6',cair:'#06b6d4',lnf:'#10b981',wide:'#14b8a6',vis:'#a78bfa',avrs:'#f87171'};
 const SUSP_ALIASES={mech:'mechanical',cmech:'compact mechanical',cair:'compact air',lnf:'lnf air',wide:'extra wide lnf',vis:'vis ultra-lnf',avrs:'activevrs'};
@@ -1200,7 +1236,13 @@ function renderCompare(){
   const seats=compareList.map(id=>SEATS.find(x=>x.id===id));
   const rows=[
     {label:'Артикул',fn:s=>`<span style="font-family:'DM Mono',monospace;font-size:.65rem">${s.pn}</span>`},
-    {label:'💰 Ціна',fn:s=>s.price>0?`<b>${formatPrice(s.price)}</b>`:'<span style="color:var(--tx3)">За запитом</span>',diff:true},
+    {label:'💰 Ціна',fn:s=>{
+      const p=getSeatPrice(s);
+      const isCustom=Object.prototype.hasOwnProperty.call(customPrices,s.id);
+      const note=isCustom&&customPrices[s.id].note?`<div style="font-size:.58rem;color:var(--tx3);font-weight:400">${customPrices[s.id].note}</div>`:'';
+      const val=p>0?`<b>${formatPrice(p)}</b>`:'<span style="color:var(--tx3)">За запитом</span>';
+      return `${val}${note}<button class="price-edit-btn no-print" style="margin-left:5px;padding:1px 5px" onclick="editComparePrice('${s.id}')" title="Змінити ціну для друку КП" aria-label="Змінити ціну ${s.series}">✏️</button>`;
+    },diff:true},
     {label:'📦 Наявність',fn:s=>s.inStock?'<span style="color:#10b981;font-weight:700">● В наявності</span>':'<span style="color:#fb923c;font-weight:700">○ Під замовлення</span>',diff:true},
     {label:'Підвіска',fn:s=>`<span style="color:${SUSP_COLORS[s.susp]};font-weight:600">${s.suspLabel}</span>`,diff:true},
     {label:'Хід підвіски',fn:s=>`<b>${s.stroke}мм</b>`,diff:true},
@@ -1491,16 +1533,31 @@ function openModal(s){
           <div class="ms"><div class="ms-l">Оббивка</div><div class="ms-v" style="font-size:.75rem">${s.cushion}</div></div>
           <div class="ms"><div class="ms-l">Застосування</div><div class="ms-v" style="font-size:.68rem">${s.app}</div></div>
         </div>
-        <div style="margin-bottom:10px;font-size:.66rem;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase">Функції</div>
-        <div class="modal-feats">
-          ${buildModalFeats(s)}
-        </div>
+        <div style="margin-bottom:8px;font-size:.66rem;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase">Функції та комплектація</div>
+        ${buildModalFeats(s)}
+        <label class="print-opts-row no-print">
+          <input type="checkbox" id="hideAbsentPrintChk" ${hideAbsentOnPrint?'checked':''} onchange="hideAbsentOnPrint=this.checked">
+          <span>При друці PDF показувати тільки наявні функції</span>
+        </label>
         ${dimsHtml}
-        <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <div style="flex:1;min-width:130px;background:var(--s2);border:1px solid var(--br);border-radius:8px;padding:10px 14px;">
-            <div style="font-size:.64rem;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Ціна</div>
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.5px">${s.price>0?formatPrice(s.price):'За запитом'}</div>
-            <div style="font-size:.64rem;color:var(--tx3)">${s.price>0?'орієнтовна ціна':'уточніть у менеджера'}</div>
+        <div style="margin-top:14px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;">
+          <div style="flex:1;min-width:170px;background:var(--s2);border:1px solid var(--br);border-radius:8px;padding:10px 14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px">
+              <span style="font-size:.64rem;color:var(--tx3);text-transform:uppercase;letter-spacing:1px">Ціна${Object.prototype.hasOwnProperty.call(customPrices,s.id)?' <span class="no-print" style="color:var(--ao);font-weight:700">· для КП</span>':''}</span>
+              <button class="price-edit-btn no-print" onclick="toggleModalPriceEditor()" aria-label="Змінити ціну перед друком">✏️ Змінити для КП</button>
+            </div>
+            <div id="modalPriceVal" style="font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.5px">${getSeatPrice(s)>0?formatPrice(getSeatPrice(s)):'За запитом'}</div>
+            <div id="modalPriceSub" style="font-size:.64rem;color:var(--tx3)">${getSeatPriceSub(s)}</div>
+            <div class="price-editor no-print" id="modalPriceEditor">
+              <div class="price-editor-row">
+                <input type="text" id="pePriceInput" value="${getSeatPrice(s)>0?getSeatPrice(s):''}" placeholder="Ціна, ₴ (порожньо = За запитом)" aria-label="Індивідуальна ціна, ₴">
+                <input type="text" id="peNoteInput" value="${Object.prototype.hasOwnProperty.call(customPrices,s.id)?customPrices[s.id].note:''}" placeholder="Підпис (напр. ціна з ПДВ / знижка 5%)" aria-label="Підпис під ціною">
+              </div>
+              <div class="price-editor-actions">
+                <button class="pe-save" onclick="saveModalPrice('${s.id}')">✓ Застосувати</button>
+                <button class="pe-reset" onclick="resetModalPrice('${s.id}')">↺ Базова ціна</button>
+              </div>
+            </div>
           </div>
           <div style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid ${s.inStock?'rgba(16,185,129,.3)':'rgba(251,146,60,.25)'};background:${s.inStock?'rgba(16,185,129,.07)':'rgba(251,146,60,.06)'};color:${s.inStock?'#10b981':'#fb923c'};font-size:.72rem;font-weight:700;white-space:nowrap">
             <div style="width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0"></div>
@@ -1543,7 +1600,66 @@ function buildModalFeats(s){
     {k:'autoWeight',i:'⚡',l:'Авторегулювання ваги/висоти'},
     {k:'presence',i:'👤',l:'Датчик присутності'},
   ];
-  return all.map(x=>`<div class="mf ${f[x.k]?(x.k==='lateralIso'||x.k==='heat'||x.k==='vent'?'sp':'on'):''}"><span>${x.i}</span>${x.l}</div>`).join('');
+  const present=all.filter(x=>f[x.k]);
+  const absent=all.filter(x=>!f[x.k]);
+  const yesHtml=present.length
+    ? present.map(x=>`<div class="mf ${x.k==='lateralIso'||x.k==='heat'||x.k==='vent'?'sp':'on'}"><span>✔</span>${x.l}</div>`).join('')
+    : '<div class="mf" style="border-style:solid;color:var(--tx2)">Базова комплектація (без додаткових опцій)</div>';
+  const noHtml=absent.length
+    ? `<div class="mf-absent-wrap"><div class="mf-absent-lbl">Не входить у комплектацію:</div><div class="modal-feats">${absent.map(x=>`<div class="mf off"><span>✕</span>${x.l}</div>`).join('')}</div></div>`
+    : '';
+  return `<div class="modal-feats">${yesHtml}</div>${noHtml}`;
+}
+
+function toggleModalPriceEditor(){
+  const ed=document.getElementById('modalPriceEditor');
+  if(!ed) return;
+  ed.classList.toggle('open');
+  if(ed.classList.contains('open')){
+    const inp=document.getElementById('pePriceInput');
+    if(inp){inp.focus();inp.select();}
+  }
+}
+
+function parsePriceInput(raw){
+  const cleaned=(raw||'').replace(/\s+/g,'').replace(/₴/g,'').replace(',','.').trim();
+  if(!cleaned) return 0;
+  const n=parseFloat(cleaned);
+  return (isFinite(n)&&n>0)?Math.round(n*100)/100:0;
+}
+
+function saveModalPrice(id){
+  const s=SEATS.find(x=>x.id===id);
+  if(!s) return;
+  const p=parsePriceInput(document.getElementById('pePriceInput').value);
+  const note=(document.getElementById('peNoteInput').value||'').trim();
+  customPrices[id]={price:p,note};
+  openModal(s);
+  if(currentMode==='compare') renderCompare();
+  showToast('Ціну для КП оновлено');
+}
+
+function resetModalPrice(id){
+  const s=SEATS.find(x=>x.id===id);
+  delete customPrices[id];
+  if(s) openModal(s);
+  if(currentMode==='compare') renderCompare();
+  showToast('Повернуто базову ціну');
+}
+
+function editComparePrice(id){
+  const s=SEATS.find(x=>x.id===id);
+  if(!s) return;
+  const cur=getSeatPrice(s);
+  const val=window.prompt(`Ціна для КП — ${s.series} (${s.pn}), ₴:\n(Залиште порожнім або 0 для «За запитом»)`,cur>0?String(cur):'');
+  if(val===null) return;
+  const p=parsePriceInput(val);
+  const curNote=Object.prototype.hasOwnProperty.call(customPrices,id)?customPrices[id].note:'';
+  const note=window.prompt('Підпис під ціною (необов’язково, напр. «з ПДВ» або «знижка 5%»):',curNote);
+  if(note===null) return;
+  customPrices[id]={price:p,note:note.trim()};
+  renderCompare();
+  showToast('Ціну в порівнянні оновлено');
 }
 
 function closeModal(e){
@@ -1643,7 +1759,7 @@ function toggleDiffOnly(){
 }
 
 function cleanupPrint(){
-  document.body.classList.remove('print-modal','print-compare');
+  document.body.classList.remove('print-modal','print-compare','print-hide-absent');
   redrawAllRadars();
 }
 window.addEventListener('afterprint',cleanupPrint);
@@ -1693,6 +1809,7 @@ function printModal(){
   updatePrintHeader();
   document.body.classList.remove('print-compare');
   document.body.classList.add('print-modal');
+  document.body.classList.toggle('print-hide-absent',hideAbsentOnPrint);
   if(currentModalSeat){
     const cv=document.getElementById('modalRadarCanvas');
     if(cv) drawBigRadar(cv,[currentModalSeat],[currentModalSeat.color]);
