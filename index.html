@@ -252,6 +252,64 @@ canvas.mini-radar{display:block;}
   .mf.sp{background:#ffedd5!important;border:1.5px solid #ea580c!important;color:#9a3412!important;font-weight:700!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   .mf.off{background:#f8fafc!important;border:1px dashed #cbd5e1!important;color:#94a3b8!important;opacity:.55!important;filter:grayscale(1)!important;text-decoration:line-through!important;}
   body.print-hide-absent .mf-absent-wrap{display:none!important;}
+  body.print-kp .app,body.print-kp .modal-overlay,body.print-kp #printBrandHeader{display:none!important;}
+  body.print-kp .kp-overlay{position:static!important;inset:auto!important;background:none!important;backdrop-filter:none!important;padding:0!important;display:block!important;}
+  body.print-kp .kp-modal{max-width:100%!important;max-height:none!important;overflow:visible!important;border:none!important;box-shadow:none!important;background:#fff!important;padding:0!important;}
+  body.print-kp .kp-controls,body.print-kp .kp-head-bar{display:none!important;}
+  body.print-kp .kp-sheet{border:none!important;padding:0!important;box-shadow:none!important;background:#fff!important;}
+  body.print-kp .kp-table{font-size:8.2pt!important;}
+  body.print-kp .kp-table th,body.print-kp .kp-table td{padding:4px 6px!important;border:1px solid #cbd5e1!important;}
+  body.print-kp .kp-feat-pill{background:#ccfbf1!important;border:1px solid #0d9488!important;color:#0f766e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body.print-kp .kp-feat-pill.sp{background:#ffedd5!important;border-color:#ea580c!important;color:#9a3412!important;}
+  body.print-kp .kp-stock.yes{color:#059669!important;}
+  body.print-kp .kp-stock.no{color:#d97706!important;}
+  body.print-kp .kp-total-bar{background:#f0fdfa!important;border:1.5px solid #0d9488!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+/* 1-Page Commercial Proposal (КП) Modal */
+.kp-btn-primary{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:7px;border:1px solid var(--a);background:rgba(0,229,201,.12);color:var(--a);font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;cursor:pointer;transition:all .18s;}
+.kp-btn-primary:hover{background:var(--a);color:#000;}
+.kp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);z-index:650;display:none;align-items:center;justify-content:center;padding:16px;}
+.kp-overlay.open{display:flex;}
+.kp-modal{background:var(--s1);border:1px solid var(--br2);border-radius:14px;width:100%;max-width:960px;max-height:94vh;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px;}
+.kp-head-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--br);padding-bottom:10px;}
+.kp-head-title{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:2px;color:var(--tx);}
+.kp-controls{background:var(--s2);border:1px solid var(--br);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;}
+.kp-ctrl-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;}
+.kp-ctrl-grid input[type="text"]{padding:7px 10px;border-radius:6px;border:1px solid var(--br2);background:var(--s1);color:var(--tx);font-family:'Syne',sans-serif;font-size:.74rem;width:100%;}
+.kp-mode-lbl{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;color:var(--tx);font-weight:600;cursor:pointer;white-space:nowrap;}
+.kp-mode-lbl input{accent-color:var(--a);width:15px;height:15px;}
+.kp-seat-edits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;}
+.kp-seat-edit{background:var(--s1);border:1px solid var(--br);border-radius:7px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;}
+.kp-seat-edit-top{display:flex;align-items:center;justify-content:space-between;font-size:.72rem;font-weight:700;}
+.kp-seat-edit-row{display:flex;gap:5px;}
+.kp-seat-edit input{padding:5px 7px;border-radius:5px;border:1px solid var(--br2);background:var(--s2);color:var(--tx);font-family:'Syne',sans-serif;font-size:.7rem;min-width:0;}
+.kp-sheet{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,.18);}
+.kp-doc-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid #0d9488;}
+.kp-doc-brand{font-weight:800;font-size:1.05rem;color:#0f172a;letter-spacing:.3px;}
+.kp-doc-sub{font-size:.72rem;color:#475569;margin-top:2px;}
+.kp-doc-meta{text-align:right;font-size:.72rem;color:#334155;line-height:1.45;}
+.kp-client-bar{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 10px;margin-bottom:10px;font-size:.74rem;color:#0f172a;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.kp-table{width:100%;border-collapse:collapse;font-size:.72rem;table-layout:fixed;}
+.kp-table th{background:#f1f5f9;color:#334155;font-weight:700;padding:6px 7px;border:1px solid #cbd5e1;text-align:left;vertical-align:middle;}
+.kp-table th.kp-col-model{text-align:center;font-size:.82rem;background:#f8fafc;}
+.kp-table td{padding:5px 7px;border:1px solid #cbd5e1;vertical-align:top;color:#0f172a;word-wrap:break-word;}
+.kp-table td.kp-lbl{width:128px;font-weight:600;color:#475569;background:#f8fafc;}
+.kp-table td.kp-val{text-align:center;}
+.kp-feats-list{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;}
+.kp-feat-pill{display:inline-block;padding:1.5px 5px;border-radius:4px;font-size:.62rem;font-weight:700;background:#ccfbf1;border:1px solid #0d9488;color:#0f766e;line-height:1.25;}
+.kp-feat-pill.sp{background:#ffedd5;border-color:#ea580c;color:#9a3412;}
+.kp-price-big{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:#0f172a;letter-spacing:.4px;line-height:1.1;}
+.kp-price-note{font-size:.6rem;color:#64748b;margin-top:1px;}
+.kp-stock{font-weight:700;font-size:.68rem;}
+.kp-stock.yes{color:#059669;}
+.kp-stock.no{color:#d97706;}
+.kp-total-bar{margin-top:10px;padding:8px 12px;background:#f0fdfa;border:1.5px solid #0d9488;border-radius:7px;display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:700;color:#0f172a;}
+.kp-doc-note{margin-top:8px;font-size:.7rem;color:#475569;line-height:1.45;padding-top:6px;border-top:1px dashed #cbd5e1;}
+@media(max-width:700px){
+  .kp-ctrl-grid{grid-template-columns:1fr;}
+  .kp-sheet{overflow-x:auto;}
+  .kp-table{min-width:520px;}
 }
 
 /* Comparison table */
@@ -707,12 +765,15 @@ canvas.mini-radar{display:block;}
     </div>
     <div class="cmp-slots" id="cmpSlots"></div>
     <div class="cmp-toolbar no-print" id="cmpToolbar">
-      <label class="diff-toggle">
+      <label class="diff-toggle" id="cmpDiffWrap">
         <input type="checkbox" id="cmpDiffOnly" onchange="toggleDiffOnly()">
         <span>Показати тільки відмінності</span>
         <span class="diff-badge" id="cmpDiffBadge"></span>
       </label>
-      <button class="print-btn" onclick="printCompare()" aria-label="Друк або збереження порівняння в PDF">🖨 Друк / PDF</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
+        <button class="kp-btn-primary" onclick="openKpModal()" aria-label="Сформувати комерційну пропозицію на 1 аркуш">📄 КП на 1 аркуш</button>
+        <button class="print-btn" id="cmpPrintBtn" onclick="printCompare()" aria-label="Друк або збереження порівняння в PDF">🖨 Повна таблиця</button>
+      </div>
     </div>
     <div id="cmpPanel" class="cmp-panel"></div>
   </div>
@@ -737,6 +798,31 @@ canvas.mini-radar{display:block;}
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+</div>
+
+<!-- 1-PAGE COMMERCIAL PROPOSAL (КП) MODAL -->
+<div class="kp-overlay" id="kpOverlay" onclick="closeKpModal(event)" role="dialog" aria-modal="true" aria-label="Комерційна пропозиція на 1 аркуш">
+  <div class="kp-modal" id="kpModal">
+    <div class="kp-head-bar">
+      <div class="kp-head-title">📄 КОМЕРЦІЙНА ПРОПОЗИЦІЯ (1 АРКУШ A4)</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="kp-btn-primary" onclick="printKp()">🖨 Друкувати / PDF</button>
+        <button class="modal-close" onclick="closeKpModal()" aria-label="Закрити вікно КП">✕</button>
+      </div>
+    </div>
+    <div class="kp-controls">
+      <div class="kp-ctrl-grid">
+        <input type="text" id="kpClientInput" placeholder="Клієнт / підприємство (необов'язково)" oninput="renderKpSheet()">
+        <input type="text" id="kpNoteInput" value="Гарантія виробника 12 місяців. Доставка по Україні." placeholder="Умови поставки / примітка (необов'язково)" oninput="renderKpSheet()">
+        <label class="kp-mode-lbl">
+          <input type="checkbox" id="kpShowQty" onchange="renderKpSheet()">
+          <span>Кількість і сума «Разом»</span>
+        </label>
+      </div>
+      <div class="kp-seat-edits" id="kpSeatEdits"></div>
+    </div>
+    <div class="kp-sheet" id="kpSheet"></div>
+  </div>
 </div>
 
 <!-- DIAGRAM LIGHTBOX -->
@@ -1165,7 +1251,7 @@ function toggleCompare(id,e){
 function updateCompareUI(){
   const n=compareList.length;
   document.getElementById('cmpCount').textContent=n;
-  document.getElementById('goCmpBtn').disabled=n<2;
+  document.getElementById('goCmpBtn').disabled=n<1;
   if(currentMode==='compare') renderCompare();
   // Mobile badge
   const badge=document.getElementById('mobCmpBadge');
@@ -1218,14 +1304,18 @@ function renderCompare(){
   // Render table
   const panel=document.getElementById('cmpPanel');
   const toolbar=document.getElementById('cmpToolbar');
+  const diffWrap=document.getElementById('cmpDiffWrap');
+  const cmpPrintBtn=document.getElementById('cmpPrintBtn');
   if(compareList.length<2){
     panel.classList.remove('visible');
-    if(toolbar) toolbar.classList.remove('visible');
+    if(toolbar) toolbar.classList.toggle('visible',compareList.length===1);
+    if(diffWrap) diffWrap.style.display='none';
+    if(cmpPrintBtn) cmpPrintBtn.style.display='none';
     panel.innerHTML='';
     if(compareList.length===0){
       slots.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--tx3);">
         <div style="font-size:2rem;margin-bottom:12px;opacity:.3">⚖️</div>
-        <div style="font-size:.8rem;margin-bottom:16px">Додайте мінімум 2 моделі з каталогу для порівняння</div>
+        <div style="font-size:.8rem;margin-bottom:16px">Додайте 1–4 моделі з каталогу для порівняння або формування КП</div>
         <button onclick="mobSetMode('catalog')" style="padding:8px 20px;border-radius:7px;border:1px solid var(--a);background:transparent;color:var(--a);font-family:'Syne',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;">← Перейти до каталогу</button>
       </div>`;
     }
@@ -1233,6 +1323,8 @@ function renderCompare(){
   }
   panel.classList.add('visible');
   if(toolbar) toolbar.classList.add('visible');
+  if(diffWrap) diffWrap.style.display='';
+  if(cmpPrintBtn) cmpPrintBtn.style.display='';
   const seats=compareList.map(id=>SEATS.find(x=>x.id===id));
   const rows=[
     {label:'Артикул',fn:s=>`<span style="font-family:'DM Mono',monospace;font-size:.65rem">${s.pn}</span>`},
@@ -1678,7 +1770,9 @@ function closeModal(e){
 
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
-    if(document.getElementById('diagramLightbox').classList.contains('open')){
+    if(document.getElementById('kpOverlay').classList.contains('open')){
+      closeKpModal();
+    } else if(document.getElementById('diagramLightbox').classList.contains('open')){
       closeLightbox();
     } else if(document.getElementById('modalOverlay').classList.contains('open')){
       closeModal();
@@ -1759,7 +1853,7 @@ function toggleDiffOnly(){
 }
 
 function cleanupPrint(){
-  document.body.classList.remove('print-modal','print-compare','print-hide-absent');
+  document.body.classList.remove('print-modal','print-compare','print-hide-absent','print-kp');
   redrawAllRadars();
 }
 window.addEventListener('afterprint',cleanupPrint);
@@ -1819,13 +1913,157 @@ function printModal(){
 
 function printCompare(){
   updatePrintHeader();
-  document.body.classList.remove('print-modal');
+  document.body.classList.remove('print-modal','print-kp');
   document.body.classList.add('print-compare');
   compareList.forEach(id=>{
     const s=SEATS.find(x=>x.id===id);
     const cv=document.getElementById('cmpBigRadar_'+id);
     if(cv&&s) drawBigRadar(cv,[s],[s.color]);
   });
+  setTimeout(()=>{window.print();setTimeout(cleanupPrint,500);},80);
+}
+
+// ═══════════════════════════════════════════
+// 1-PAGE COMMERCIAL PROPOSAL (КП НА 1 АРКУШ)
+// ═══════════════════════════════════════════
+const kpQty={};
+
+function escHtml(str){
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function openKpModal(){
+  if(!compareList.length){showToast('Додайте хоча б 1 модель до порівняння');return;}
+  const edits=document.getElementById('kpSeatEdits');
+  const seats=compareList.map(id=>SEATS.find(x=>x.id===id)).filter(Boolean);
+  edits.innerHTML=seats.map(s=>{
+    const curP=getSeatPrice(s);
+    const curN=Object.prototype.hasOwnProperty.call(customPrices,s.id)?customPrices[s.id].note:'';
+    const q=kpQty[s.id]||1;
+    return `<div class="kp-seat-edit">
+      <div class="kp-seat-edit-top"><span style="color:${s.color}">${s.series}</span><span style="font-family:'DM Mono',monospace;font-size:.62rem;color:var(--tx3)">${s.pn}</span></div>
+      <div class="kp-seat-edit-row">
+        <input type="text" style="flex:1.2" value="${curP>0?curP:''}" placeholder="Ціна, ₴" aria-label="Ціна ${s.series}" oninput="updateKpSeat('${s.id}','price',this.value)">
+        <input type="number" min="1" max="999" style="width:54px" value="${q}" title="Кількість, шт." aria-label="Кількість ${s.series}" oninput="updateKpSeat('${s.id}','qty',this.value)">
+      </div>
+      <input type="text" value="${escHtml(curN)}" placeholder="Підпис ціни (напр. з ПДВ)" aria-label="Підпис ціни ${s.series}" oninput="updateKpSeat('${s.id}','note',this.value)">
+    </div>`;
+  }).join('');
+  renderKpSheet();
+  document.getElementById('kpOverlay').classList.add('open');
+}
+
+function closeKpModal(e){
+  if(e&&e.currentTarget&&e.currentTarget.id==='kpOverlay'&&e.target!==e.currentTarget) return;
+  document.getElementById('kpOverlay').classList.remove('open');
+}
+
+function updateKpSeat(id,field,val){
+  const s=SEATS.find(x=>x.id===id);
+  if(!s) return;
+  if(field==='qty'){
+    const q=parseInt(val,10);
+    kpQty[id]=(isFinite(q)&&q>=1)?q:1;
+  } else {
+    const prev=Object.prototype.hasOwnProperty.call(customPrices,id)?customPrices[id]:{price:s.price,note:''};
+    if(field==='price') customPrices[id]={price:parsePriceInput(val),note:prev.note};
+    if(field==='note') customPrices[id]={price:prev.price,note:(val||'').trim()};
+  }
+  renderKpSheet();
+  if(currentMode==='compare'&&compareList.length>=2) renderCompare();
+}
+
+function buildKpFeatsCompact(s){
+  const f=s.features;
+  const items=[];
+  if(f.backRecline) items.push(['Нахил спинки','']);
+  if(f.lumbar) items.push(['Поперекова підтр.','']);
+  if(f.armrests) items.push(['Підлокітники','']);
+  if(f.swivel) items.push([`Поворот ${s.swivelDeg||''}`.trim(),'sp']);
+  if(f.isolator) items.push(['Ізолятор пер./зад.','']);
+  if(f.lateralIso) items.push(['Бічний ізолятор','sp']);
+  if(f.heat) items.push(['Підігрів','sp']);
+  if(f.vent) items.push(['Вентиляція','sp']);
+  if(f.autoWeight) items.push(['Авторег. ваги','sp']);
+  if(f.presence) items.push(['Датчик присутності','']);
+  if(!items.length) return '<span style="color:#64748b;font-size:.66rem">Базова комплектація</span>';
+  return `<div class="kp-feats-list">${items.map(([l,c])=>`<span class="kp-feat-pill ${c}">✔ ${l}</span>`).join('')}</div>`;
+}
+
+function renderKpSheet(){
+  const sheet=document.getElementById('kpSheet');
+  if(!sheet) return;
+  const seats=compareList.map(id=>SEATS.find(x=>x.id===id)).filter(Boolean);
+  const client=(document.getElementById('kpClientInput')?.value||'').trim();
+  const note=(document.getElementById('kpNoteInput')?.value||'').trim();
+  const showQty=!!document.getElementById('kpShowQty')?.checked;
+  const dt=new Date().toLocaleDateString('uk-UA');
+
+  let totalSum=0;
+  let allPriced=true;
+  seats.forEach(s=>{
+    const p=getSeatPrice(s);
+    const q=kpQty[s.id]||1;
+    if(p>0) totalSum+=p*q;
+    else allPriced=false;
+  });
+
+  const rows=[
+    {l:'Артикул',fn:s=>`<span style="font-family:'DM Mono',monospace;font-weight:600">${s.pn}</span>`},
+    {l:'Підвіска та хід',fn:s=>`<b>${s.suspLabel}</b><br><span style="color:#475569">Хід: ${s.stroke} мм</span>`},
+    {l:'Вага / Салазки',fn:s=>`${s.weight[0]}–${s.weight[1]} кг · ${s.slide} мм`},
+    {l:'Оббивка',fn:s=>s.cushion},
+    {l:'Застосування',fn:s=>s.app},
+    {l:'Габарити (Ш × Г × В)',fn:s=>{const d=SEAT_DIMS[s.series];return d?`${d.cushionW} (заг. ${d.totalW})<br><span style="color:#475569">Г: ${d.depth} · В: ${d.height}</span>`:'—';}},
+    {l:'Монтажні отвори',fn:s=>{const d=SEAT_DIMS[s.series];return d?d.mount:'—';}},
+    {l:'Комплектація (✔)',fn:s=>buildKpFeatsCompact(s)},
+    {l:'Наявність',fn:s=>s.inStock?'<span class="kp-stock yes">● В наявності</span>':'<span class="kp-stock no">○ Під замовлення</span>'},
+    {l:showQty?'Ціна за 1 шт.':'Ціна',fn:s=>{
+      const p=getSeatPrice(s);
+      return `<div class="kp-price-big">${p>0?formatPrice(p):'За запитом'}</div><div class="kp-price-note">${escHtml(getSeatPriceSub(s))}</div>`;
+    }}
+  ];
+
+  if(showQty){
+    rows.push({l:'Кількість / Сума',fn:s=>{
+      const q=kpQty[s.id]||1;
+      const p=getSeatPrice(s);
+      return `<b>${q} шт.</b><br>${p>0?`<b>${formatPrice(p*q)}</b>`:'<span style="color:#64748b">За запитом</span>'}`;
+    }});
+  }
+
+  sheet.innerHTML=`
+    <div class="kp-doc-hdr">
+      <div>
+        <div class="kp-doc-brand">${escHtml(BRAND_CONFIG.company)} — КОМЕРЦІЙНА ПРОПОЗИЦІЯ</div>
+        <div class="kp-doc-sub">Офіційні сільськогосподарські сидіння Sears Seating (${seats.length} ${pluralModels(seats.length)})</div>
+      </div>
+      <div class="kp-doc-meta">
+        <div><b>${escHtml(BRAND_CONFIG.manager)}</b> · <b>${escHtml(BRAND_CONFIG.phone)}</b></div>
+        <div>${escHtml(BRAND_CONFIG.email)} · Дата: ${dt}</div>
+      </div>
+    </div>
+    ${client?`<div class="kp-client-bar"><div><b>Для клієнта:</b> ${escHtml(client)}</div><div><b>Дата:</b> ${dt}</div></div>`:''}
+    <table class="kp-table">
+      <thead>
+        <tr>
+          <th style="width:128px">Параметр</th>
+          ${seats.map(s=>`<th class="kp-col-model" style="border-top:3px solid ${s.color}">${s.series}<div style="font-size:.62rem;font-weight:600;color:#64748b">${s.tierName}</div></th>`).join('')}
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r=>`<tr><td class="kp-lbl">${r.l}</td>${seats.map(s=>`<td class="kp-val">${r.fn(s)}</td>`).join('')}</tr>`).join('')}
+      </tbody>
+    </table>
+    ${showQty?`<div class="kp-total-bar"><span>РАЗОМ ЗА ПРОПОЗИЦІЄЮ (${seats.reduce((a,s)=>a+(kpQty[s.id]||1),0)} шт.):</span><span style="font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.5px">${totalSum>0?formatPrice(totalSum)+(allPriced?'':' (+ позиції за запитом)'):'За запитом'}</span></div>`:''}
+    ${note?`<div class="kp-doc-note"><b>Примітка:</b> ${escHtml(note)}</div>`:''}
+  `;
+}
+
+function printKp(){
+  renderKpSheet();
+  document.body.classList.remove('print-modal','print-compare');
+  document.body.classList.add('print-kp');
   setTimeout(()=>{window.print();setTimeout(cleanupPrint,500);},80);
 }
 
